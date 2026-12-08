@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Full menu at Danny Pizza Rio.">
+	<title>Full Menu | Danny Pizza Rio</title>
+	<style>
+		:root { --red:#a93625; --dark:#29231f; --cream:#fbf7f0; --gold:#e4b85e; --muted:#71685f; }
+		* { box-sizing:border-box; }
+		html { scroll-behavior:smooth; }
+		body { margin:0; color:var(--dark); background:var(--cream); font-family:Arial,Helvetica,sans-serif; line-height:1.6; }
+		header { position:sticky; top:0; z-index:5; background:#fffdf9; border-bottom:1px solid #e8dfd3; }
+		.header-inner { max-width:1100px; margin:auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+		.brand { color:var(--red); text-decoration:none; font-family:Georgia,serif; font-size:1.55rem; font-weight:bold; }
+		nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:5px; padding:0; margin:0; }
+		nav a { display:block; padding:10px 13px; color:var(--dark); text-decoration:none; font-weight:700; border-radius:5px; }
+		nav a:hover, nav a:focus, nav a[aria-current="page"] { background:#f3e8d8; color:var(--red); }
+		main { max-width:1100px; margin:auto; padding:55px 24px; }
+		h1,h2,h3 { font-family:Georgia,'Times New Roman',serif; line-height:1.2; }
+		h1 { font-size:clamp(2.4rem,6vw,4.2rem); margin:0 0 12px; }
+		h2 { font-size:2rem; margin:40px 0 14px; border-bottom:2px solid var(--gold); padding-bottom:8px; }
+		p { color:var(--muted); }
+		.eyebrow { color:var(--red); font-weight:bold; letter-spacing:.12em; text-transform:uppercase; font-size:.82rem; }
+		.intro { max-width:700px; font-size:1.08rem; }
+		.menu-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+		.menu-item { display:flex; justify-content:space-between; gap:18px; background:white; border:1px solid #eee5da; border-radius:9px; padding:18px; }
+		.menu-item h3 { margin:0 0 5px; }
+		.menu-item p { margin:0; }
+		.price { color:var(--red); font-weight:bold; white-space:nowrap; }
+		.note { margin-top:28px; padding:14px 18px; background:#f3e8d8; border-radius:7px; }
+		footer { padding:25px 24px; background:var(--dark); color:#f8f2e9; text-align:center; }
+		footer p { margin:0; color:#e1d7ca; }
+		@media(max-width:720px) {
+			.header-inner { align-items:flex-start; flex-direction:column; gap:7px; }
+			main { padding:38px 18px; }
+			.menu-grid { grid-template-columns:1fr; }
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="header-inner">
+			<a class="brand" href="FinalProjectTry2.html">Danny Pizza Rio</a>
+			<nav aria-label="Main navigation"><ul>
+				<li><a href="FinalProjectTry2.html#home">Home</a></li>
+				<li><a href="FullMenu.html" aria-current="page">Full menu</a></li>
+				<li><a href="Locations.html">Locations</a></li>
+				<li><a href="Jobs.html">Jobs</a></li>
+			</ul></nav>
+		</div>
+	</header>
+	<main>
+		<span class="eyebrow">Made fresh, every day</span>
+		<h1>Our full menu</h1>
+		<p class="intro">Slow-risen dough, bright tomato sauce, and quality toppings baked to order.</p>
+
+		<h2>Pizzas</h2>
+		<div class="menu-grid">
+			<article class="menu-item"><div><h3>Margherita</h3><p>Tomato, fresh mozzarella, basil</p></div><span class="price">$14</span></article>
+			<article class="menu-item"><div><h3>Garden Party</h3><p>Roasted peppers, mushrooms, olives</p></div><span class="price">$16</span></article>
+			<article class="menu-item"><div><h3>Spicy Salami</h3><p>Salami, chili honey, mozzarella</p></div><span class="price">$17</span></article>
+			<article class="menu-item"><div><h3>Four Cheese</h3><p>Mozzarella, parmesan, provolone, goat cheese</p></div><span class="price">$18</span></article>
+			<article class="menu-item"><div><h3>Pesto Chicken</h3><p>Chicken, basil pesto, tomato, mozzarella</p></div><span class="price">$18</span></article>
+			<article class="menu-item"><div><h3>Fire-Roasted Veggie</h3><p>Zucchini, peppers, onion, garlic</p></div><span class="price">$17</span></article>
+		</div>
+
+		<h2>Sides &amp; drinks</h2>
+		<div class="menu-grid">
+			<article class="menu-item"><div><h3>Garlic Knots</h3><p>Herb butter and parmesan, six pieces</p></div><span class="price">$7</span></article>
+			<article class="menu-item"><div><h3>House Salad</h3><p>Greens, tomato, cucumber, balsamic</p></div><span class="price">$8</span></article>
+			<article class="menu-item"><div><h3>Tiramisu</h3><p>Classic coffee and cocoa dessert</p></div><span class="price">$7</span></article>
+			<article class="menu-item"><div><h3>Italian Soda</h3><p>Choice of lemon, blood orange, or berry</p></div><span class="price">$4</span></article>
+		</div>
+		<p class="note">Ask us about gluten-free crusts and vegetarian options. Prices are in USD.</p>
+	</main>
+	<footer><p>Danny Pizza Rio · 1st Ave · Denver, CO</p></footer>
+</body>
+</html>

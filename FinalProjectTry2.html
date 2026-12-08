@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Danny Pizza Rio | Neighborhood Pizza made with care.">
+	<title>Danny Pizza Rio</title>
+	<style>
+		:root { --red:#a93625; --dark:#29231f; --cream:#fbf7f0; --gold:#e4b85e; --muted:#71685f; }
+		* { box-sizing:border-box; }
+		html { scroll-behavior:smooth; }
+		body { margin:0; color:var(--dark); background:var(--cream); font-family:Arial,Helvetica,sans-serif; line-height:1.6; }
+		header { position:sticky; top:0; z-index:5; background:#fffdf9; border-bottom:1px solid #e8dfd3; }
+		.header-inner { max-width:1100px; margin:auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+		.brand { color:var(--red); text-decoration:none; font-family:Georgia,serif; font-size:1.55rem; font-weight:bold; white-space:nowrap; }
+		nav ul { list-style:none; display:flex; gap:5px; padding:0; margin:0; }
+		nav li { position:relative; }
+		nav a { display:block; padding:10px 13px; color:var(--dark); text-decoration:none; font-weight:700; border-radius:5px; }
+		nav a:hover, nav a:focus { background:#f3e8d8; color:var(--red); }
+		.submenu { display:none; position:absolute; top:100%; left:0; min-width:170px; padding:7px; background:white; border:1px solid #e8dfd3; border-radius:6px; box-shadow:0 8px 18px #29231f1a; }
+		.submenu a { padding:8px 10px; white-space:nowrap; }
+		nav li:hover > .submenu, nav li:focus-within > .submenu { display:block; }
+		main { max-width:1100px; padding:0 24px; margin:auto; }
+		section { padding:64px 0; scroll-margin-top:78px; border-bottom:1px solid #e6ddd1; }
+		h1,h2,h3 { font-family:Georgia,'Times New Roman',serif; line-height:1.2; }
+		h1 { font-size:clamp(2.4rem,6vw,4.2rem); margin:0 0 15px; }
+		h2 { font-size:2rem; margin:0 0 14px; }
+		p { max-width:700px; color:var(--muted); }
+		.hero { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:45px; }
+		.hero img,.photo-card img { width:100%; height:330px; object-fit:cover; border-radius:10px; transition:transform .25s ease,box-shadow .25s ease; }
+		.hero img:hover,.photo-card img:hover { transform:scale(1.025); box-shadow:0 12px 25px #29231f35; }
+		.eyebrow { color:var(--red); font-weight:bold; letter-spacing:.12em; text-transform:uppercase; font-size:.82rem; }
+		.button { display:inline-block; margin-top:12px; padding:11px 18px; border:0; border-radius:5px; background:var(--red); color:white; text-decoration:none; font:inherit; font-weight:bold; cursor:pointer; }
+		.button:hover { background:#812819; }
+		.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:25px; }
+		.photo-card,.panel { background:white; border:1px solid #eee5da; border-radius:9px; overflow:hidden; }
+		.photo-card img { height:230px; display:block; border-radius:0; }
+		.photo-card div,.panel { padding:20px; }
+		.photo-card h3,.panel h3 { margin:0 0 7px; }
+		.menu-table { width:100%; border-collapse:collapse; margin-top:22px; background:white; }
+		.menu-table th,.menu-table td { padding:13px 15px; text-align:left; border-bottom:1px solid #e8dfd3; }
+		.menu-table th { background:var(--dark); color:white; }
+		.menu-table td:last-child,.menu-table th:last-child { text-align:right; white-space:nowrap; }
+		.contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:35px; align-items:start; }
+		form { background:white; border:1px solid #eee5da; border-radius:9px; padding:22px; }
+		label { display:block; margin:12px 0 5px; font-weight:bold; }
+		input,textarea { width:100%; padding:11px; border:1px solid #cfc5b9; border-radius:5px; font:inherit; }
+		input:focus,textarea:focus { outline:2px solid var(--gold); border-color:var(--red); }
+		textarea { min-height:110px; resize:vertical; }
+		#form-message { min-height:1.5em; margin:10px 0 0; font-weight:bold; }
+		#form-message.error { color:#a1261a; }
+		#form-message.success { color:#27623b; }
+		footer { padding:25px 24px; background:var(--dark); color:#f8f2e9; text-align:center; }
+		footer p { margin:0 auto; color:#e1d7ca; }
+		@media(max-width:720px) {
+			.header-inner { align-items:flex-start; flex-direction:column; gap:7px; padding:12px 18px; }
+			nav { width:100%; } nav ul { flex-wrap:wrap; gap:0; } nav a { padding:8px 10px; }
+			.submenu { z-index:6; } main { padding:0 18px; }
+			section { padding:45px 0; scroll-margin-top:125px; }
+			.hero,.contact-layout { grid-template-columns:1fr; gap:22px; }
+			.hero img { height:260px; }
+		}
+		@media(max-width:480px) {
+			.cards { grid-template-columns:1fr; }
+			.menu-table th,.menu-table td { padding:10px 8px; font-size:.92rem; }
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="header-inner">
+			<a class="brand" href="#home">Danny Pizza Rio</a>
+			<nav aria-label="Main navigation">
+				<ul>
+					<li><a href="#home">Home</a></li>
+					<li><a href="#menu">Menu ▾</a>
+						<ul class="submenu"><li><a href="#pizzas">House favorites</a></li><li><a href="#sides">Sides &amp; drinks</a></li><li><a href="FullMenu.html">Full menu</a></li></ul>
+					</li>
+					<li><a href="#about">Our story ▾</a>
+						<ul class="submenu"><li><a href="#about">Our kitchen</a></li><li><a href="#visit">Find us</a></li><li><a href="Locations.html">Locations</a></li><li><a href="Jobs.html">Jobs</a></li></ul>
+					</li>
+					<li><a href="#visit">Visit</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main>
+		<section id="home" class="hero">
+			<div><span class="eyebrow">A neighborhood favorite since 2012</span><h1>Good pizza.<br>Good company.</h1><p>Hand-stretched dough, bright tomato sauce, and the kind of welcome that makes you feel right at home. Made fresh in our little corner of town.</p><a class="button" href="#menu">Explore our menu</a></div>
+			<div><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Freshly baked pizza topped with basil"></div>
+		</section>
+		<section id="menu">
+			<span class="eyebrow">Made fresh, every day</span><h2 id="pizzas">A few house favorites</h2><p>Every pizza starts with our slow-risen dough and is baked to order. Choose a classic or find a new favorite.</p>
+			<table class="menu-table"><thead><tr><th>Pizza</th><th>What’s on it</th><th>Price</th></tr></thead><tbody>
+				<tr><td>Margherita</td><td>Tomato, mozzarella, basil</td><td>$14</td></tr><tr><td>Garden Party</td><td>Roasted peppers, mushrooms, olives</td><td>$16</td></tr><tr><td>Spicy Salami</td><td>Salami, chili honey, mozzarella</td><td>$17</td></tr><tr id="sides"><td>Garlic knots</td><td>Herb butter, parmesan (6)</td><td>$7</td></tr>
+			</tbody></table><p><small>Prices are in USD. Ask us about gluten-free and vegetarian options.</small></p>
+		</section>
+		<section id="about">
+			<span class="eyebrow">Simple ingredients, made with care</span><h2>Our little neighborhood kitchen</h2><p>We believe the best meals are shared. Danny Pizza Rio is a small, family-run shop built around honest ingredients, a hot oven, and a table with room for one more.</p>
+			<div class="cards"><article class="photo-card"><img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Pizza being prepared with fresh ingredients"><div><h3>Made by hand</h3><p>Our dough rests overnight, and each pie is stretched and topped when you order.</p></div></article><article class="panel"><h3>From our kitchen</h3><p>We keep things welcoming and uncomplicated: seasonal produce, good cheese, and recipes we love to eat ourselves.</p><p>Drop in for a quick slice or settle in with friends. There's always a seat at the table.</p></article></div>
+		</section>
+		<section id="visit">
+			<span class="eyebrow">Come on by</span><h2>Visit Danny Pizza Rio</h2><div class="cards"><div class="panel"><h3>Find us</h3><p>1st Ave<br>Denver, CO 11211</p><p>Walk-ins welcome. Call ahead for larger groups.</p></div><div class="panel"><h3>Hours</h3><p>Join us for lunch or dinner throughout the week.</p><p><strong>Mon–Thu:</strong> 11:30 am–9 pm<br><strong>Fri–Sat:</strong> 11:30 am–10 pm<br><strong>Sunday:</strong> 12 pm–8 pm</p></div></div>
+		</section>
+		<section id="contact">
+			<span class="eyebrow">We'd love to hear from you</span><h2>Get in touch</h2><div class="contact-layout"><div><p>Have a question about ingredients, accessibility, or a visit? Send us a note and we'll get back to you soon.</p><p><strong>Phone:</strong> (777)777-7777<br><strong>Email:</strong> dannypizzario@email.com</p></div>
+				<form id="contact-form" novalidate><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required minlength="2"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required><label for="message">Message</label><textarea id="message" name="message" required minlength="10"></textarea><button class="button" type="submit">Send message</button><p id="form-message" role="status" aria-live="polite"></p></form>
+			</div>
+		</section>
+	</main>
+	<footer><p>Danny Pizza Rio · 1st Ave · Denver, CO</p></footer>
+	<script>
+		const form = document.getElementById('contact-form');
+		const statusMessage = document.getElementById('form-message');
+		form.addEventListener('submit', function (event) {
+			event.preventDefault();
+			const name = document.getElementById('name').value.trim();
+			const email = document.getElementById('email').value.trim();
+			const message = document.getElementById('message').value.trim();
+			const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+			statusMessage.className = '';
+			if (name.length < 2 || !validEmail || message.length < 10) {
+				statusMessage.textContent = 'Please enter your name, a valid email, and a message of at least 10 characters.';
+				statusMessage.classList.add('error');
+				return;
+			}
+			statusMessage.textContent = 'Thanks, ' + name + '! Your message is ready. We’ll be in touch soon.';
+			statusMessage.classList.add('success');
+			form.reset();
+		});
+	</script>
+</body>
+</html>
