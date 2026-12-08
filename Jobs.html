@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Join the team at Danny Pizza Rio.">
+	<title>Jobs | Danny Pizza Rio</title>
+	<style>
+		:root { --red:#a93625; --dark:#29231f; --cream:#fbf7f0; --gold:#e4b85e; --muted:#71685f; }
+		* { box-sizing:border-box; }
+		html { scroll-behavior:smooth; }
+		body { margin:0; color:var(--dark); background:var(--cream); font-family:Arial,Helvetica,sans-serif; line-height:1.6; }
+		header { position:sticky; top:0; z-index:5; background:#fffdf9; border-bottom:1px solid #e8dfd3; }
+		.header-inner { max-width:1100px; margin:auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+		.brand { color:var(--red); text-decoration:none; font-family:Georgia,serif; font-size:1.55rem; font-weight:bold; }
+		nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:5px; padding:0; margin:0; }
+		nav a { display:block; padding:10px 13px; color:var(--dark); text-decoration:none; font-weight:700; border-radius:5px; }
+		nav a:hover, nav a:focus, nav a[aria-current="page"] { background:#f3e8d8; color:var(--red); }
+		main { max-width:1100px; margin:auto; padding:55px 24px; }
+		h1,h2,h3 { font-family:Georgia,'Times New Roman',serif; line-height:1.2; }
+		h1 { font-size:clamp(2.4rem,6vw,4.2rem); margin:0 0 12px; }
+		p { color:var(--muted); }
+		.eyebrow { color:var(--red); font-weight:bold; letter-spacing:.12em; text-transform:uppercase; font-size:.82rem; }
+		.jobs-layout { display:grid; grid-template-columns:1fr 1fr; gap:35px; margin-top:25px; align-items:start; }
+		.job-card { background:white; border:1px solid #eee5da; border-radius:9px; padding:20px; margin-bottom:18px; }
+		.job-card h2 { margin:0 0 7px; font-size:1.35rem; }
+		form { background:white; border:1px solid #eee5da; border-radius:9px; padding:22px; }
+		label { display:block; margin:12px 0 5px; font-weight:bold; }
+		input,select,textarea { width:100%; padding:11px; border:1px solid #cfc5b9; border-radius:5px; font:inherit; }
+		textarea { min-height:100px; resize:vertical; }
+		input:focus,select:focus,textarea:focus { outline:2px solid var(--gold); border-color:var(--red); }
+		.button { margin-top:15px; padding:11px 18px; border:0; border-radius:5px; background:var(--red); color:white; font:inherit; font-weight:bold; cursor:pointer; }
+		.button:hover { background:#812819; }
+		#job-message { min-height:1.5em; margin:10px 0 0; font-weight:bold; color:#27623b; }
+		footer { padding:25px 24px; background:var(--dark); color:#f8f2e9; text-align:center; }
+		footer p { margin:0; color:#e1d7ca; }
+		@media(max-width:720px) {
+			.header-inner { align-items:flex-start; flex-direction:column; gap:7px; }
+			main { padding:38px 18px; }
+			.jobs-layout { grid-template-columns:1fr; }
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="header-inner">
+			<a class="brand" href="FinalProjectTry2.html">Danny Pizza Rio</a>
+			<nav aria-label="Main navigation"><ul>
+				<li><a href="FinalProjectTry2.html#home">Home</a></li>
+				<li><a href="FullMenu.html">Full menu</a></li>
+				<li><a href="Locations.html">Locations</a></li>
+				<li><a href="Jobs.html" aria-current="page">Jobs</a></li>
+			</ul></nav>
+		</div>
+	</header>
+	<main>
+		<span class="eyebrow">Work with us</span>
+		<h1>Join our team</h1>
+		<p>We are a small team that cares about good food, kind service, and learning from one another.</p>
+		<div class="jobs-layout">
+			<div>
+				<article class="job-card"><h2>Pizza Cook</h2><p>Prepare dough, sauce, and pizzas in a fast-paced kitchen. Evening and weekend availability preferred.</p></article>
+				<article class="job-card"><h2>Counter Team Member</h2><p>Welcome guests, take orders, serve food, and keep the dining area clean.</p></article>
+				<article class="job-card"><h2>Delivery Driver</h2><p>Deliver orders promptly with a positive attitude. Valid driver's license and reliable transportation required.</p></article>
+			</div>
+			<form id="jobs-form" novalidate>
+				<h2>Application</h2>
+				<label for="applicant-name">Full name</label>
+				<input id="applicant-name" name="name" type="text" required minlength="2">
+				<label for="applicant-email">Email address</label>
+				<input id="applicant-email" name="email" type="email" required>
+				<label for="position">Position</label>
+				<select id="position" name="position" required><option value="">Choose a position</option><option>Pizza Cook</option><option>Counter Team Member</option><option>Delivery Driver</option></select>
+				<label for="experience">Experience</label>
+				<textarea id="experience" name="experience" required minlength="10"></textarea>
+				<button class="button" type="submit">Submit application</button>
+				<p id="job-message" role="status" aria-live="polite"></p>
+			</form>
+		</div>
+	</main>
+	<footer><p>Danny Pizza Rio · 1st Ave · Denver, CO</p></footer>
+	<script>
+		const jobsForm = document.getElementById('jobs-form');
+		const jobMessage = document.getElementById('job-message');
+		jobsForm.addEventListener('submit', function (event) {
+			event.preventDefault();
+			const name = document.getElementById('applicant-name').value.trim();
+			const email = document.getElementById('applicant-email').value.trim();
+			const position = document.getElementById('position').value;
+			const experience = document.getElementById('experience').value.trim();
+			const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+			if (name.length < 2 || !validEmail || !position || experience.length < 10) {
+				jobMessage.textContent = 'Please complete every field with at least 10 characters in the experience box.';
+				jobMessage.style.color = '#a1261a';
+				return;
+			}
+			jobMessage.textContent = 'Thanks, ' + name + '! Your ' + position + ' application is ready.';
+			jobMessage.style.color = '#27623b';
+			jobsForm.reset();
+		});
+	</script>
+</body>
+</html>
